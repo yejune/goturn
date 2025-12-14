@@ -24,3 +24,4 @@ go.work
 
 # Config (user-specific)
 goturn.yaml
+goturn.rb
