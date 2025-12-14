@@ -1,0 +1,9 @@
+# Goturn Configuration
+# Copy to goturn.yaml or ~/.goturn.yaml
+
+tunnels:
+  - name: hae
+    url: https://hae.test
+
+  - name: caniid
+    url: https://caniid.test

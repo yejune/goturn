@@ -1,0 +1,39 @@
+name: goturn
+language: go
+description: "Quick Cloudflare Tunnel manager for local development"
+homepage: https://github.com/yejune/goturn
+license: MIT
+
+github:
+  user: yejune
+  repo: goturn
+  tap_repo: homebrew-tap
+
+build:
+  command: go build -o build/{{.Name}} .
+
+formula:
+  install: |
+    system "go", "build", *std_go_args(output: bin/"goturn"), "."
+
+  test: |
+    assert_match "goturn", shell_output("#{bin}/goturn --help")
+
+  caveats: |
+    goturn has been installed!
+
+    Quick Start:
+      1. Create ~/.goturn.yaml:
+         tunnels:
+           - name: myapp
+             url: https://myapp.test
+
+      2. Run:
+         goturn
+
+      3. Access your app via the generated trycloudflare.com URL
+
+    Requirements:
+      brew install cloudflared
+
+    Documentation: https://github.com/yejune/goturn
